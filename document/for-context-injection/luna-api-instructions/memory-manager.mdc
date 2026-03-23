@@ -1,0 +1,756 @@
+---
+alwaysApply: false
+---
+
+
+About
+Docs
+Blog
+Samples
+Community
+Reference
+LS2 API Reference
+LS2 API Index
+com.palm.service.tellurium
+com.webos.appInstallService
+com.webos.bootManager
+com.webos.media
+com.webos.notification
+com.webos.pipeline.camera
+com.webos.pipeline.record
+com.webos.service.activitymanager
+com.webos.service.ai.voice
+com.webos.service.alarm
+com.webos.service.applicationmanager
+com.webos.service.audio
+com.webos.service.audiofocusmanager
+com.webos.service.audiooutput
+com.webos.service.avoutput
+com.webos.service.bluetooth2
+com.webos.service.bugreport
+com.webos.service.bus
+com.webos.service.camera2
+com.webos.service.cec
+com.webos.service.config
+com.webos.service.configurator
+com.webos.service.connectionmanager
+com.webos.service.contextintentmgr
+com.webos.service.db
+com.webos.service.devmode
+com.webos.service.downloadmanager
+com.webos.service.filecache
+com.webos.service.hfp
+com.webos.service.ime
+com.webos.service.intent
+com.webos.service.location
+com.webos.service.mediacontroller
+com.webos.service.mediaindexer
+com.webos.service.mediarecorder
+com.webos.service.memorymanager
+com.webos.service.nettools
+com.webos.service.pdm
+com.webos.service.peripheralmanager
+com.webos.service.power2
+com.webos.service.preferences
+com.webos.service.rosbridge
+com.webos.service.sdkagent
+com.webos.service.settings
+com.webos.service.sleep
+com.webos.service.storageaccess
+com.webos.service.systemservice
+com.webos.service.tempdb
+com.webos.service.tts
+com.webos.service.unifiedsearch
+com.webos.service.uwb
+com.webos.service.videooutput
+com.webos.service.webappmanager
+com.webos.service.wifi
+com.webos.surfacemanager
+WebOSServiceBridge API Reference
+WebOSServiceBridge API Reference
+webos-service Library
+webos-service Library API Reference
+luna-service2 Library
+luna-service2 Library API Reference
+luna-service2++ Library
+luna-service2++ Library API Reference
+pmloglib Library
+pmloglib Library API Reference
+uMediaClient API Reference
+uMediaClient API Reference
+com.webos.service.memorymanager
+ Note
+This API has been supported since API level 11.
+API Summary
+Manages applications to ensure that the system does not run into kernel-Out-Of-Memory situation. This is achieved by killing applications that are in the background when we reach low memory conditions.
+
+The goal of MemoryManager:
+
+To maintain the state of memory usage across the app
+To prevent running OOM (out of memory)
+To correct the situation where memory runs out. 
+Overview of the API
+N/A
+
+Methods
+getManagerEvent
+ACG: memorymanager.queryDeprecated
+Added: API level 11
+Deprecated: API level 15
+Description
+Subscribe to be notified when a MemoryManager internal event occurs.
+
+Parameters
+Name
+
+Required
+
+Type
+
+Description
+
+type	Required	String	
+Indicates the memory manager event type.
+
+Possible values are:
+
+killing: application killing event when memory level is under 'low'
+subscribe	Required	Boolean	
+Indicates if subscribed for notifications.
+
+Possible values are:
+
+true: Subscribe for notifications
+false: Notifications are not required
+Call Returns
+Name
+
+Required
+
+Type
+
+Description
+
+subscribed	Required	Boolean	
+Indicates if subscribed to get notifications.
+
+true: Subscribed for notifications
+false: Not subscribed
+returnValue	Required	Boolean	
+Indicates the status of the operation.
+
+Possible values are:
+
+true: Method execution is successful
+false: Method executed with errors. Check the errorCode and errorText for details.
+errorCode	Optional	Number	
+The error code for the failed operation.
+
+errorText	Optional	String	
+Indicates the reason for the failure of the operation. See the "API Error Codes Reference" section for details.
+
+Subscription Returns
+Name
+
+Required
+
+Type
+
+Description
+
+id	Optional	String	
+Indicates the app ID.
+
+Note: The value exists only for 'killing' type event.
+
+type	Required	String	
+Memory Manager Event Type.
+
+'killing' : application killing event when memory level is under 'low'
+returnValue	Required	Boolean	
+Indicates the status of the operation.
+
+Possible values are:
+
+true: Method execution is successful
+false: Method executed with errors. Check the errorCode and errorText for details.
+subscribed	Required	Boolean	
+Indicates if subscribed to get notifications.
+
+true: Subscribed for notifications
+false: Not subscribed
+instanceId	Optional	String	
+Indicates the instance ID.
+
+Examples
+Example code
+
+# luna-send -f -i luna://com.webos.service.memorymanager/getManagerEvent '{
+   "type":"killing",
+   "subscribe":true
+}'
+
+Response: 
+
+{
+    "subscribed": true,
+    "returnValue": true
+}
+
+Subscription response:
+
+{
+    "subscribed": true,
+    "returnValue": true,
+    "instanceId": "339164a1-2d8d-4d93-819b-427b5c12a75b1",
+    "id": "com.webos.app.test.enact",
+    "type": "killing"
+}
+
+getMemoryStatus
+ACG: memorymanager.query
+Added: API level 11
+Description
+Provides the current status of the memory.
+
+Parameters
+Name
+
+Required
+
+Type
+
+Description
+
+subscribe	Optional	Boolean	
+Subscribe for notifications.
+
+Possible values are:
+
+true: Get notifications
+false: Notifications are not required
+Default: false
+
+Call Returns
+Name
+
+Required
+
+Type
+
+Description
+
+applications	Required	Object array: application	
+Indicates the list of running applications.
+
+system	Required	Object: system	
+Indicates the current system information.
+
+threshold	Required	Object: threshold	
+Indicates the threshold values.
+
+subscribed	Required	Boolean	
+Subscribe for notifications.
+
+Possible values are:
+
+true: Get notifications
+false: Notifications are not required
+returnValue	Required	Boolean	
+Indicates the status of the operation.
+
+Possible values are:
+
+true: Method execution is successful
+false: Method executed with errors. Check the errorCode and errorText for details.
+errorCode	Optional	Number	
+The error code for the failed operation.
+
+errorText	Optional	String	
+Indicates the reason for the failure of the operation. See the "API Error Codes Reference" section for details.
+
+Examples
+Example code
+
+# luna-send -f -i luna://com.webos.service.memorymanager/getMemoryStatus '{
+   "subscribe":true
+}'
+
+Response:
+
+{
+    "subscribed": true,
+    "returnValue": true,
+    "system": {
+        "level": "normal",
+        "available": 5995,
+        "total": 7538
+    },
+    "threshold": {
+        "low": {
+            "enter": 250,
+            "exit": 280
+        },
+        "critical": {
+            "enter": 100,
+            "exit": 130
+        }
+    },
+    "applications": [
+        {
+            "appId": "com.webos.app.test.enact",
+            "instanceId": "56a536ae-bf17-45f3-a255-4ba521b9081e1",
+            "pid": 2499,
+            "status": "foreground",
+            "type": "web",
+            "pss": "0"
+        }
+    ]
+}
+
+requireMemory
+ACG: memorymanager.management
+Added: API level 11
+Description
+Requests for the memory that is required to launch an application.
+
+Note: This method is called by the SAM module when it is about to launch an application.
+
+Parameters
+Name
+
+Required
+
+Type
+
+Description
+
+requiredMemory	Required	Number	
+Indicates the amount of memory required to launch the application.
+
+Call Returns
+Name
+
+Required
+
+Type
+
+Description
+
+returnValue	Required	Boolean	
+Indicates the status of the operation.
+
+This method always returns true.
+
+errorCode	Optional	Number	
+The error code for the failed operation.
+
+errorText	Optional	String	
+Indicates the reason for the failure of the operation. See the "API Error Codes Reference" section for details.
+
+Examples
+Example code
+
+# luna-send -f -n 1 luna://com.webos.service.memorymanager/requireMemory '{
+   "requiredMemory":120
+}'
+
+Response:
+
+{
+   "returnValue":true
+}
+
+sysInfo
+ACG: memorymanager.queryRetired
+Added: API level 13
+Deprecated: API level 15
+Retired: API level 25
+Description
+Provides a way to account for memory usage.
+
+Parameters
+None
+
+Call Returns
+Name
+
+Required
+
+Type
+
+Description
+
+returnValue	Required	Boolean	
+Indicates the status of the operation.
+
+Possible values are:
+
+true: Method execution is successful
+false: Method executed with errors. Check the errorCode and errorText for details.
+errorCode	Optional	Number	
+The error code for the failed operation.
+
+errorText	Optional	String	
+Indicates the reason for the failure of the operation. See the "API Error Codes Reference" section for details.
+
+System View	Required	Object array: system_view	
+Indicates the system level memory information.
+
+PSS View	Required	Object array: pss_view	
+Indicates the PSS information of services and applications per session.
+
+Examples
+Example code
+
+# luna-send -f -n 1  luna://com.webos.service.memorymanager/sysInfo '{ }'
+
+Response:
+
+{
+    "returnValue":true,
+    "System View":[
+        {
+            "Essential":[
+                "BSP      : 669224 K",
+                "Custom Kernel : 513466 K",
+                "Kernel     : 508892 K",
+                "System PSS   : 750928 K"
+            ]
+        },
+        {
+            "Foreground":[
+                "Foreground PSS : 90490 K"
+            ]
+        },
+        {
+            "Performance":[
+                "Cached Kernel : 304672 K",
+                "Cached PSS   : 0 K"
+            ]
+        },
+        {
+            "Free":[
+                "Free      : 5550936 K"
+            ]
+        }
+    ],
+    "PSS View":[
+        {
+            "driver0":[
+                {
+                    "System":[
+                        "55096 K: maliit-server.service (pid 2016)",
+                        "39725 K: webapp-mgr.service (pid 1631)",
+                        "...",
+                        "297 K: maliit-server.service (pid 1995)"
+                    ]
+                },
+                {
+                    "Foreground":[
+                        "30414 K: com.webos.app.firstuse (pid 1835)"
+                    ]
+                }
+            ]
+        },
+        {
+            "guest0":[
+                {
+                    "System":[
+                        "54682 K: maliit-server.service (pid 1987)",
+                        "45024 K: webapp-mgr.service (pid 1514)",
+                        "...",
+                        "291 K: maliit-server.service (pid 1957)"
+                    ]
+                },
+                {
+                    "Foreground":[
+                        "30119 K: com.webos.app.firstuse (pid 1837)"
+                    ]
+                }
+            ]
+        },
+        {
+            "guest1":[
+                {
+                    "System":[
+                        "54676 K: maliit-server.service (pid 2064)",
+                        "42434 K: webapp-mgr.service (pid 1556)",
+                        "...",
+                        "285 K: maliit-server.service (pid 2030)"
+                    ]
+                },
+                {
+                    "Foreground":[
+                        "29957 K: com.webos.app.firstuse (pid 1834)"
+                    ]
+                }
+            ]
+        },
+        {
+            "host":[
+                {
+                    "System":[
+                        "43910 K: surface-manager-daemon.service (pid 1010)",
+                        "5957 K: pulseaudio.service (pid 1040)",
+                        "...",
+                        "163 K: qrtr-ns.service (pid 477)"
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+Objects
+application
+Added: API level 29
+Description
+Indicates the application memory description.
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+appId	Required	String	
+Indicates the application ID.
+
+status	Required	String	
+Indicates the status of the application.
+
+Possible values are:
+
+foreground
+background
+unknown
+....
+pid	Required	Number	
+Indicates the process ID.
+
+time	Required	Number	
+Indicates the timestamp about 'foreground' apps.
+
+type	Required	String	
+Indicates the application type.
+
+Possible values are:
+
+web
+native
+qml
+unknown
+pss_view
+Added: API level 29
+Description
+PSS information of services and applications per session
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+host	Required	Object array	
+Indicates the PSS information on host session.
+
+driver0	Optional	Object array	
+Indicates the PSS information on driver0 session.
+
+guest0	Optional	Object array	
+Indicates the PSS information on guest0 session.
+
+guest1	Optional	Object array	
+Indicates the PSS information on guest1 session.
+
+system
+Added: API level 29
+Description
+Indicates the current memory information.
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+available	Required	Number	
+Indicates the available memory.
+
+total	Required	Number	
+Indicates the total memory.
+
+level	Required	String	
+Indicates the current memory status.
+
+Possible values are:
+
+normal
+low
+critical
+system_view
+Added: API level 29
+Description
+Provides system-level memory information.
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+Essential	Required	String array	
+Indicates the essential memory to run the system.
+
+Values are:
+
+BSP
+Kernel
+Custom Kernel
+System PSS
+Foreground	Required	String array	
+Indicates the memory of processes that interacts with users.
+
+Value is:
+
+Foreground PSS
+Free	Required	String array	
+Indicates the free memory.
+
+Value is:
+
+Free
+Performance	Required	String array	
+Indicates the memory that does not interact with users, but memory for performance improvement.
+
+Values are:
+
+Cached Kernel
+Cached PSS
+threshold
+Added: API level 29
+Description
+Indicates the memory level threshold.
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+low	Required	Object: threshold_item	
+Indicates the low threshold.
+
+critical	Required	Object: threshold_item	
+Indicates the critical threshold.
+
+threshold_item
+Added: API level 29
+Description
+Indicates the threshold item.
+
+Properties
+Name
+
+Required
+
+Type
+
+Description
+
+enter	Required	Number	
+Indicates the enter threshold.
+
+exit	Required	Number	
+Indicates the exit threshold.
+
+Signal/Events
+levelChanged
+Description
+Indicates the LS signal for memory level change. The signal is always sent whenever memory level is changed.
+
+Returns
+Name
+
+Required
+
+Type
+
+Description
+
+previous	Required	String	
+Indicates the previous memory level.
+
+current	Required	String	
+Indicates the current memory level.
+
+API Error Codes Reference
+Error Code
+
+Error Text
+
+Error Description
+
+1	Unknown Error	
+Unknown Error
+
+2	Wrong Json Format Error	
+Wrong Json Format Error
+
+3	No Required Parameters Error	
+No Required Parameters Error
+
+4	Invalid Parameters Error	
+Invalid Parameters Error
+
+5	LS2 Internal Error	
+LS2 Internal Error
+
+6	Unsupported API	
+Unsupported API
+
+Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 and sample code is licensed under the Apache License 2.0.
+
+Contents
+
+API Summary
+Overview of the API
+Methods
+getManagerEvent
+getMemoryStatus
+requireMemory
+sysInfo
+Objects
+application
+pss_view
+system
+system_view
+threshold
+threshold_item
+Signal/Events
+levelChanged
+API Error Codes Reference
+PrivacyLicense
+
+
+예시코드 in react, 우리는 flutter로 해야함
+
+import { useState } from 'react'; import { lunaRequest, useLuna } from '../@luna'; import { SystemProcessStatusContent } from './system-process-status-content'; export type ProcessStat = { cpu: number[]; cpu0: number[]; cpu1: number[]; cpu2: number[]; cpu3: number[]; interrupts: number[]; totalProcesses: number; runningProcesses: number; blockedProcesses: number; softIRQs: number[]; }; export function SystemProcessStatusShell() { const [procStat, setProcStat] = useState<ProcessStat>(); useLuna(() => lunaRequest<{ stat: string[]; returnValue: boolean; }>('luna://com.webos.memorymanager')({ method: 'getProcStat', onSuccess: ({ stat }) => { const tmp = stat.reduce((acc, el) => { const [key, ...rest] = el.split(/\s+/); switch (key) { case 'cpu': acc.cpu = rest.map(Number); break; case 'cpu0': acc.cpu0 = rest.map(Number); break; case 'cpu1': acc.cpu1 = rest.map(Number); break; case 'cpu2': acc.cpu2 = rest.map(Number); break; case 'cpu3': acc.cpu3 = rest.map(Number); break; case 'intr': acc.interrupts = rest.map(Number); break; case 'processes': acc.totalProcesses = Number(rest[0]); break; case 'runngingProcesses': acc.totalProcesses = Number(rest[0]); break; case 'blockedProcesses': acc.blockedProcesses = Number(rest[0]); break; case 'softirq': acc.softIRQs = rest.map(Number); break; default: break; } return acc; }, {} as ProcessStat); setProcStat(tmp); }, parameters: { subscribe: true, }, }), ); return procStat ? <SystemProcessStatusContent procStat={procStat} /> : <div>Loading...</div>; }
+
+

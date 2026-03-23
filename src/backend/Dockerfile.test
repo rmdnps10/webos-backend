@@ -1,0 +1,21 @@
+FROM node:23.11.1-slim AS base
+
+ENV NODE_ENV=test
+ENV NODE_OPTIONS=--experimental-vm-modules
+
+WORKDIR /app
+
+# pnpm 설정
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
+
+# 패키지 설치
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --no-frozen-lockfile --prod=false
+
+# 소스 복사
+COPY . .
+
+# 테스트 실행
+CMD ["pnpm", "test"]

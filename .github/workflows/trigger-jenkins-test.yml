@@ -1,0 +1,16 @@
+name: Trigger Jenkins Test
+
+on:
+  pull_request:
+    branches: [ dev ]
+
+jobs:
+  trigger_jenkins:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Jenkins PR Test Job
+        run: |
+          curl -X POST \
+            -u "${{ secrets.JENKINS_USER }}:${{ secrets.JENKINS_TOKEN }}" \
+            "${{ secrets.JENKINS_URL }}/job/Test-only/build"

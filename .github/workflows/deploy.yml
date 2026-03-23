@@ -1,0 +1,16 @@
+name: Trigger Jenkins Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  trigger_deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Jenkins Deploy Job
+        run: |
+          curl -X POST \
+            -u "${{ secrets.JENKINS_USER }}:${{ secrets.JENKINS_TOKEN }}" \
+            "${{ secrets.JENKINS_URL }}/job/Build%20+%20Deploy/build"
